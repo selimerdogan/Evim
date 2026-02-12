@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasarruf Finansman Karşılaştırma</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Tasarruf Finansman Hesaplayıcı</h1>
+      <p class="lead">
+        Fuzulev, Birevim, Emin Evim benzeri modeller için toplam maliyet ve aylık ödeme karşılaştırması yapın.
+      </p>
+      <p class="hint">Ön izleme boş görünüyorsa projeyi bir HTTP sunucusu üzerinden açın (README bölümüne bakın).</p>
+      <noscript>
+        <p class="warning">Bu uygulamanın çalışması için JavaScript etkin olmalıdır.</p>
+      </noscript>
+
+      <section class="card">
+        <h2>Temel Bilgiler</h2>
+        <form id="calculator-form">
+          <div class="grid">
+            <label>
+              Finansman Tutarı (₺)
+              <input id="amount" type="number" min="10000" step="1000" value="1200000" required />
+            </label>
+
+            <label>
+              Peşinat (₺)
+              <input id="downPayment" type="number" min="0" step="1000" value="200000" required />
+            </label>
+
+            <label>
+              Vade (Ay)
+              <input id="term" type="number" min="12" max="180" step="1" value="120" required />
+            </label>
+
+            <label>
+              Teslimat Ayı
+              <input id="deliveryMonth" type="number" min="1" max="120" step="1" value="24" required />
+            </label>
+
+            <label>
+              Aylık Ek Tasarruf / Kira Destek (₺)
+              <input id="monthlySupport" type="number" min="0" step="500" value="0" required />
+            </label>
+          </div>
+
+          <button type="submit">Karşılaştır</button>
+          <p id="form-message" class="hint"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Firma Parametreleri</h2>
+        <p class="hint">Organizasyon ücreti ve tahsisat öncesi ödeme oranını düzenleyebilirsiniz.</p>
+        <div id="company-settings" class="company-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Sonuçlar</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Firma</th>
+                <th>Organizasyon Ücreti</th>
+                <th>Aylık Taksit</th>
+                <th>Teslimata Kadar Ödenecek</th>
+                <th>Toplam Maliyet</th>
+              </tr>
+            </thead>
+            <tbody id="results-body">
+              <tr class="placeholder">
+                <td colspan="5">Sonuçlar burada listelenecek. Değerleri değiştirip karşılaştırın.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
